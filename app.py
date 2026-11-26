@@ -9,7 +9,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
 
 ROOT=Path(__file__).resolve().parent
-OUT=ROOT/'cdt502_outputs'
+OUT=ROOT
 meta=np.load(OUT/'phashes.npz',allow_pickle=False)
 labels={int(i): (str(y).lower()=='positive') for i,y in enumerate(meta['labels'])}
 train=np.load(OUT/'gray_train_(64, 64).npz')
@@ -46,3 +46,4 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self,*a): pass
 print('Model trained from saved 64x64 grayscale training array; open http://127.0.0.1:8765')
 HTTPServer(('0.0.0.0',int(os.environ.get('PORT','8765'))),Handler).serve_forever()
+
